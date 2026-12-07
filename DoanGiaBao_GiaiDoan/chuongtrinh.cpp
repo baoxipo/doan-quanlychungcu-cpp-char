@@ -1,5 +1,6 @@
 #include "menu.h"
 #include "hamphu.h"
+#include "saoluuvanapdulieu.h"
 
 int main() {
     CanHoPtr danhsachcanho;
@@ -7,11 +8,15 @@ int main() {
 
     int luachon;
     while (true) {
+        if (!NapDuLieu(danhsachcanho)) {
+            cout << "[!] Khong nap duoc du lieu tu thu muc dulieuchungcu" << endl;
+            DungChuongTrinh();
+        }
         XoaManHinh();
         MenuQuanLyChungCu();
         luachon = NhapSo("\n[-] Lua chon: ", 1);
         if (luachon == 0) {
-            cout << "Tam biet ban" << endl;
+            cout << "Tam biet. Hen gap lai" << endl;
             break;
         }
         else if (luachon == 1) {
@@ -60,6 +65,9 @@ int main() {
         }
         else {
             cout << "[!] Lua chon khong hop le. Vui long chon lai !" << endl;
+        }
+        if (luachon != 0 && !LuuDuLieu(danhsachcanho)) {
+            cout << "[!] Tu dong luu du lieu that bai" << endl;
         }
         DungChuongTrinh();
     }

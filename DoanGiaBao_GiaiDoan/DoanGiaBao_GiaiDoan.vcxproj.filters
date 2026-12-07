@@ -33,6 +33,12 @@
     <ClInclude Include="hoadon.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="saoluuvanapdulieu.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="thongke.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="canho.cpp">
@@ -51,6 +57,12 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="hoadon.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="saoluuvanapdulieu.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="thongke.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

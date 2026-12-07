@@ -144,46 +144,51 @@ HoaDonPtr TimHoaDon(HoaDonPtr& danhsachhoadon, int thang, int nam) {
 
 void LayTrangThaiHoaDon(HoaDonPtr hoadon, char trangthai[]) {
 	if (hoadon->dadongtien) {
-		char dadong[20] = "Da dong";
-		NoiChuoi(dadong, hoadon->ngaydongtien);
-		GanChuoi(trangthai, dadong, 15);
+		GanChuoi(trangthai, "Da dong ", 40);
+		NoiChuoi(trangthai, hoadon->ngaydongtien);
 	}
 	else {
-		char chuadong[20] = "Chua dong";
-		GanChuoi(trangthai, chuadong, 15);
+		GanChuoi(trangthai, "Chua dong", 40);
 	}
 }
 
 void InTieuDeHoaDon() {
 	cout << right
-		<< setw(9) << "Thang"
-		<< setw(16) << "Quan ly (VND)"
-		<< setw(12) << "Nuoc (m3)"
-		<< setw(16) << "Gui xe (VND)"
-		<< setw(16) << "Tong (VND)"
-		<< setw(34) << "Trang thai" << endl;
+		<< setw(10) << "Thang"
+		<< setw(15) << "Quan ly (VND)"
+		<< setw(15) << "Dien (kWh)"
+		<< setw(15) << "Tien dien"
+		<< setw(15) << "Nuoc (m3)"
+		<< setw(15) << "Tien nuoc"
+		<< setw(15) << "Gui xe (VND)"
+		<< setw(15) << "Tong (VND)"
+		<< setw(30) << "Trang thai" << endl;
 }
 
 void XuatDongHoaDon(HoaDonPtr hoadon) {
 	char thoigianhoadon[20];
 	char sodien[12], sonuoc[12];
-	char tienquanly[15], tienguixe[15], tongtien[15];
-	char trangthaihoadon[15];
-	sprintf(thoigianhoadon, "%d/%d", hoadon->thang + '/', hoadon->nam);
+	char tienquanly[15], tiendien[15], tiennuoc[15], tienguixe[15], tongtien[15];
+	char trangthaihoadon[40];
+	sprintf(thoigianhoadon, "%d/%d", hoadon->thang, hoadon->nam);
 	sprintf(sodien, "%d", hoadon->sokwhdien);
 	sprintf(sonuoc, "%d", hoadon->somkhoinuoc);
-	sprintf(tienquanly, "%f", hoadon->tienquanly);
-	sprintf(tienguixe, "%f", hoadon->tienguixe);
-	sprintf(tongtien, "%f", hoadon->tongtien);
+	sprintf(tienquanly, "%.0f", hoadon->tienquanly);
+	sprintf(tiendien, "%.0f", hoadon->tiendien);
+	sprintf(tiennuoc, "%.0f", hoadon->tiennuoc);
+	sprintf(tienguixe, "%.0f", hoadon->tienguixe);
+	sprintf(tongtien, "%.0f", hoadon->tongtien);
 	LayTrangThaiHoaDon(hoadon, trangthaihoadon);
 	cout << right
-		<< setw(9) << thoigianhoadon
-		<< setw(16) << tienquanly
-		<< setw(12) << sodien
-		<< setw(12) << sonuoc
-		<< setw(16) << tienguixe
-		<< setw(16) << tongtien
-		<< setw(34) << trangthaihoadon
+		<< setw(10) << thoigianhoadon
+		<< setw(15) << tienquanly
+		<< setw(15) << sodien
+		<< setw(15) << tiendien
+		<< setw(15) << sonuoc
+		<< setw(15) << tiennuoc
+		<< setw(15) << tienguixe
+		<< setw(15) << tongtien
+		<< setw(30) << trangthaihoadon
 		<< endl;
 }
 

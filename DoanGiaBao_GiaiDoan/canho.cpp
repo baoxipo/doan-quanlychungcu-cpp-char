@@ -17,6 +17,7 @@ CanHoPtr KhoiTaoCanHo(CanHo& canhomoi) {
 	p->tang = canhomoi.tang;
 	GanChuoi(p->trangthai, canhomoi.trangthai, MAXTRANGTHAI);
 	p->danhsachcudan = NULL;
+	p->danhsachhoadon = NULL;
 	p->link = NULL;
 	return p;
 }
@@ -142,8 +143,6 @@ void InTieuDeCanHo() {
 }
 
 void XuatDongCanHo(CanHoPtr canho) {
-	char tang[12];
-	_itoa_s(canho->tang, tang, 10);
 	cout << left
 		<< setw(12) << canho->tencanho
 		<< setw(15) << canho->loaicanho
@@ -162,6 +161,7 @@ void XuatDanhSachCanHo(CanHoPtr danhsachcanho) {
 		XuatDongCanHo(p);
 		p = p->link;
 	}
+	cout << endl;
 }
 
 void XuatChiTietMotCanHo(CanHoPtr canho) {
@@ -230,7 +230,7 @@ bool ChuyenCuDan(CanHoPtr& danhsachcanho, char tencancu[], char tencanmoi[]) {
 	CuDanPtr chuhonguon = LayChuHo(cancu->danhsachcudan);
 	CuDanPtr chuhodich = LayChuHo(canmoi->danhsachcudan);
 	if (canmoi->danhsachcudan != NULL) {
-		cout << "\t[01] Gop cu dan vao can ho: " << canmoi << endl;
+		cout << "\t[01] Gop cu dan vao can ho: " << canmoi->tencanho << endl;
 		cout << "\t[02] Khong gop" << endl;
 		cout << "\t[03] Quay lai" << endl;
 		int luachon = NhapSo("\t(?) Chon: ", 1);

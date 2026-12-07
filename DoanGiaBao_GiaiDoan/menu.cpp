@@ -1,6 +1,7 @@
 #include "menu.h"
 #include "hamphu.h"
 #include "cudan.h"
+#include "thongke.h"
 
 void MenuQuanLyChungCu() {
 	cout << "MENU QUAN LY CHUNG CU " << "\n\n";
@@ -74,6 +75,7 @@ void XuLyMenu1(CanHoPtr& danhsachcanho) {
 }
 
 void XuLyMenu2(CanHoPtr& danhsachcanho) {
+	cout << "Danh sach can ho" << endl;
 	XuatDanhSachCanHo(danhsachcanho);
 }
 
@@ -309,8 +311,6 @@ void XuLyMenu9(CanHoPtr& danhsachcanho) {
 		cout << "\t[01] Tao hoa don" << endl;
 		cout << "\t[02] Quay lai" << endl;
 		int luachontao = NhapSo("\t[?] Chon: ", 1);
-		int solansai = 0;
-		luachontao = NhapSo("\t[?] Chon: ", 1);
 		if (luachontao == 1) {
 			HoaDon hoadonmoi = TaoHoaDonNgauNhien(thang, nam);
 			HoaDonPtr hoadonmoiptr = KhoiTaoHoaDon(hoadonmoi);
@@ -371,7 +371,7 @@ void XuLyMenu10(CanHoPtr& danhsachcanho) {
 			return;
 		}
 		if (KiemTraDaDongTatCaHoaDon(canho->danhsachhoadon)) {
-			cout << "\t[!] Tat ca hoa don da duoc thanh toan truoc do" << endl;
+			cout << "\t[!] Hoa don da duoc thanh toan truoc do" << endl;
 			XuatDanhSachHoaDon(canho->danhsachhoadon);
 			return;
 		}
@@ -454,5 +454,8 @@ void XuLyMenu10(CanHoPtr& danhsachcanho) {
 }
 
 void XuLyMenu11(CanHoPtr& danhsachcanho) {
-	cout << "[!] Tinh nang dang duoc bao tri" << endl;
+	cout << "* THONG KE CAN HO" << endl;
+	ThongKeCanHo(danhsachcanho);
+	cout << "* THONG KE DOANH THU" << endl;
+	ThongKeDoanhThu(danhsachcanho);
 }
