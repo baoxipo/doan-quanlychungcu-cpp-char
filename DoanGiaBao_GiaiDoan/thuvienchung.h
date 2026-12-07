@@ -6,5 +6,8 @@
 #include <cstring>
 #include <iomanip>
 #include <random>
+#include <fstream>
+#include <filesystem>
 
 using namespace std;
+using namespace filesystem;
