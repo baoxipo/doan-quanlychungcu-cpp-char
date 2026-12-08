@@ -132,7 +132,6 @@
     <ClInclude Include="hamphu.h" />
     <ClInclude Include="hoadon.h" />
     <ClInclude Include="menu.h" />
-    <ClInclude Include="saoluuvanapdulieu.h" />
     <ClInclude Include="thongke.h" />
     <ClInclude Include="thuvienchung.h" />
   </ItemGroup>
@@ -143,7 +142,6 @@
     <ClCompile Include="hamphu.cpp" />
     <ClCompile Include="hoadon.cpp" />
     <ClCompile Include="menu.cpp" />
-    <ClCompile Include="saoluuvanapdulieu.cpp" />
     <ClCompile Include="thongke.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
