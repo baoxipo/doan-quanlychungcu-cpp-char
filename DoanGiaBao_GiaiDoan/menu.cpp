@@ -157,8 +157,7 @@ void XuLyMenu5(CanHoPtr& danhsachcanho) {
 void XuLyMenu6(CanHoPtr& danhsachcanho) {
 	XuatDanhSachCanHo(danhsachcanho);
 	cout << "[01] Tim theo ten can ho" << endl;
-	cout << "[02] Tim theo CCCD cua chu ho" << endl;
-	cout << "[03] Quay lai" << endl;
+	cout << "[02] Quay lai" << endl;
 	int luachon = NhapSo("[?] Chon: ", 1);
 	CanHoPtr kq = NULL;
 	if (luachon == 1) {
@@ -170,14 +169,6 @@ void XuLyMenu6(CanHoPtr& danhsachcanho) {
 		kq = TimTheoTenCanHo(danhsachcanho, tencanho);
 	}
 	else if (luachon == 2) {
-		char cccd[15];
-		NhapChuoi("\t[?] Nhap CCCD chu ho: ", cccd, 1);
-		if (cccd[0] == '\0') {
-			return;
-		}
-		kq = TimTheoCCCDChuHo(danhsachcanho, cccd);
-	}
-	else if (luachon == 3) {
 		cout << "\t[*] Da chon quay ve menu" << endl;
 		return;
 	}
@@ -187,7 +178,6 @@ void XuLyMenu6(CanHoPtr& danhsachcanho) {
 	}
 	if (kq != NULL) {
 		XuatChiTietMotCanHo(kq);
-		///XuatDanhSachCuDan(kq->danhsachcudan);
 	}
 	else {
 		cout << "\t[!] Khong tim thay can ho nao hop le" << endl;
@@ -280,8 +270,7 @@ void XuLyMenu8(CanHoPtr& danhsachcanho) {
 void XuLyMenu9(CanHoPtr& danhsachcanho) {
 	XuatDanhSachCanHo(danhsachcanho);
 	cout << "[01] Xem hoa don thang nay (1 can ho)" << endl;
-	cout << "[02] Xem tat ca hoa don (1 can ho)" << endl;
-	cout << "[03] Quay lai" << endl;
+	cout << "[02] Quay lai" << endl;
 	int luachon = NhapSo("[?] Chon: ", 1);
 	if (luachon == 1) {
 		char tencanho[10];
@@ -319,32 +308,15 @@ void XuLyMenu9(CanHoPtr& danhsachcanho) {
 				<< " nam " << nam << " cho phong " << canho->tencanho << endl;
 			XuatMotHoaDon(hoadonmoiptr);
 		}
-		else if (luachontao == 2) {
-			cout << "\t[*] Khong tao hoa don" << endl;
+		else if (luachon == 2) {
+			cout << "\t[*] Da chon quay lai menu" << endl;
+			return;
 		}
 		else {
 			cout << "\t[!] Lua chon khong hop le, quay lai menu" << endl;
 		}
 	}
 	else if (luachon == 2) {
-		char tencanho[10];
-		NhapChuoi("\t[?] Nhap ten can ho: ", tencanho, 1);
-		if (tencanho[0] == '\0') {
-			return;
-		}
-		CanHoPtr canho = TimTheoTenCanHo(danhsachcanho, tencanho);
-		if (canho == NULL) {
-			cout << "\t[!] Khong tim thay can ho" << endl;
-			return;
-		}
-		if (canho->danhsachhoadon == NULL) {
-			cout << "\t(Can ho " << canho->tencanho << " chua co hoa don)" << endl;
-			return;
-		}
-		cout << "Hoa don can ho " << canho->tencanho << ":" << endl;
-		XuatDanhSachHoaDon(canho->danhsachhoadon);
-	}
-	else if (luachon == 4) {
 		cout << "\t[*] Da chon quay ve menu" << endl;
 		return;
 	}
@@ -355,9 +327,8 @@ void XuLyMenu9(CanHoPtr& danhsachcanho) {
 
 void XuLyMenu10(CanHoPtr& danhsachcanho) {
 	XuatDanhSachCanHo(danhsachcanho);
-	cout << "[01] Thu phi 1 thang (1 can ho)" << endl;
-	cout << "[02] Thu phi tat ca cac thang (1 can ho)" << endl;
-	cout << "[03] Quay lai" << endl;
+	cout << "[01] Thu phi thang nay (1 can ho)" << endl;
+	cout << "[02] Quay lai" << endl;
 	int luachon = NhapSo("[?] Chon: ", 1);
 	if (luachon == 1) {
 		char tencanho[10];
@@ -387,10 +358,6 @@ void XuLyMenu10(CanHoPtr& danhsachcanho) {
 		if (nam == -1) {
 			return;
 		}
-		if (thang < 1 || thang > 12 || nam < 1) {
-			cout << "\t[!] Thang hoac nam khong hop le" << endl;
-			return;
-		}
 		HoaDonPtr hoadon = TimHoaDon(canho->danhsachhoadon, thang, nam);
 		if (hoadon == NULL) {
 			cout << "\t[!] Khong tim thay hoa don" << endl;
@@ -411,40 +378,6 @@ void XuLyMenu10(CanHoPtr& danhsachcanho) {
 		}
 	}
 	else if (luachon == 2) {
-		char tencanho[10];
-		NhapChuoi("\t[?] Nhap ten can ho: ", tencanho, 1);
-		if (tencanho[0] == '\0') {
-			return;
-		}
-		CanHoPtr canho = TimTheoTenCanHo(danhsachcanho, tencanho);
-		if (canho == NULL) {
-			cout << "\t[!] Khong tim thay can ho" << endl;
-			return;
-		}
-		if (KiemTraRongDanhSachHoaDon(canho->danhsachhoadon)) {
-			cout << "\t[!] Khong tim thay danh sach hoa don" << endl;
-			return;
-		}
-		HoaDonPtr hoadon = canho->danhsachhoadon;
-		char ngaydongtien[20];
-		LayThoiGianHienTai(ngaydongtien);
-		while (hoadon != NULL) {
-			if (!hoadon->dadongtien) {
-				hoadon->dadongtien = true;
-				GanChuoi(hoadon->ngaydongtien, ngaydongtien, 20);
-				cout << "\t[*] Da danh dau thanh toan thang "
-					<< hoadon->thang << " nam " << hoadon->nam
-					<< " luc: " << hoadon->ngaydongtien << endl;
-
-			}
-			hoadon = hoadon->link;
-		}
-		if (KiemTraDaDongTatCaHoaDon(canho->danhsachhoadon)) {
-			cout << "\t[!] Tat ca hoa don da duoc thanh toan truoc do" << endl;
-		}
-		XuatDanhSachHoaDon(canho->danhsachhoadon);
-	}
-	else if (luachon == 3) {
 		cout << "\t[*] Da chon quay ve menu" << endl;
 		return;
 	}

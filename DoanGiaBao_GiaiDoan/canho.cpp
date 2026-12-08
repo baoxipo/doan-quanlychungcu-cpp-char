@@ -166,7 +166,8 @@ void XuatDanhSachCanHo(CanHoPtr danhsachcanho) {
 
 void XuatChiTietMotCanHo(CanHoPtr canho) {
 	cout << "Can ho: " << canho->tencanho << endl;
-	cout << "Tang: " << canho->tang << endl;
+	cout << "Loai: " << canho->loaicanho << endl;
+ 	cout << "Tang: " << canho->tang << endl;
 	cout << "Trang thai: " << canho->trangthai << endl;
 	CuDanPtr chuho = LayChuHo(canho->danhsachcudan);
 	if (chuho == NULL) {
@@ -217,6 +218,7 @@ void ThemCuDanVaoCanHo(CanHoPtr danhsachcanho, CanHoPtr canho, int soluong) {
 	}
 }
 
+
 bool ChuyenCuDan(CanHoPtr& danhsachcanho, char tencancu[], char tencanmoi[]) {
 	CanHoPtr cancu = TimTheoTenCanHo(danhsachcanho, tencancu);
 	CanHoPtr canmoi = TimTheoTenCanHo(danhsachcanho, tencanmoi);
@@ -231,15 +233,10 @@ bool ChuyenCuDan(CanHoPtr& danhsachcanho, char tencancu[], char tencanmoi[]) {
 	CuDanPtr chuhodich = LayChuHo(canmoi->danhsachcudan);
 	if (canmoi->danhsachcudan != NULL) {
 		cout << "\t[01] Gop cu dan vao can ho: " << canmoi->tencanho << endl;
-		cout << "\t[02] Khong gop" << endl;
-		cout << "\t[03] Quay lai" << endl;
+		cout << "\t[02] Quay lai" << endl;
 		int luachon = NhapSo("\t(?) Chon: ", 1);
 		if (luachon == 2) {
-			cout << "\t[*] Khong thuc hien chuyen cu dan" << endl;
-			return false;
-		}
-		else if (luachon == 3) {
-			cout << "\t[*] Da chon quay lai, khong thay doi du lieu" << endl;
+			cout << "\t[!] Khong thuc hien chuyen cu dan. Quay lai" << endl;
 			return false;
 		}
 		else if (luachon != 1) {
@@ -247,25 +244,7 @@ bool ChuyenCuDan(CanHoPtr& danhsachcanho, char tencancu[], char tencanmoi[]) {
 			return false;
 		}
 		if (chuhonguon != NULL && chuhodich != NULL) {
-			cout << "\tCan ho dang co hai chu ho sau khi gop" << endl;
-			cout << "\t[01] Giu chu ho tu can ho cu: " << chuhonguon->hoten << endl;
-			cout << "\t[02] Giu chu ho tu can ho moi: " << chuhodich->hoten << endl;
-			cout << "\t[03] Quay lai" << endl;
-			int luachonchuho = NhapSo("\t(?) Chon chu ho: ", 1);
-			if (luachonchuho == 1) {
-				chuhodich->lachuho = false;
-			}
-			else if (luachonchuho == 2) {
-				chuhonguon->lachuho = false;
-			}
-			else if (luachonchuho == 3) {
-				cout << "\t[*] Da chon quay lai, khong thay doi du lieu" << endl;
-				return false;
-			}
-			else {
-				cout << "\t[!] Lua chon khong hop le" << endl;
-				return false;
-			}
+			chuhonguon->lachuho = false;
 		}
 	}
 	if (canmoi->danhsachcudan == NULL) {
@@ -282,18 +261,6 @@ bool ChuyenCuDan(CanHoPtr& danhsachcanho, char tencancu[], char tencanmoi[]) {
 	GanChuoi(canmoi->trangthai, "Dang thue", MAX_TRANGTHAI);
 	GanChuoi(cancu->trangthai, "Trong", MAX_TRANGTHAI);
 	return true;
-}
-
-CanHoPtr TimTheoCCCDChuHo(CanHoPtr& danhsachcanho, char cccd[]) {
-	CanHoPtr p = danhsachcanho;
-	while (p != NULL) {
-		CuDanPtr chuho = LayChuHo(p->danhsachcudan);
-		if (chuho != NULL && SoSanhChuoi(chuho->cccd, cccd)) {
-			return p;
-		}
-		p = p->link;
-	}
-	return NULL;
 }
 
 void LocTheoTang(CanHoPtr& danhsachcanho, int tang) {

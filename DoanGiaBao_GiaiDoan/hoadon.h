@@ -2,8 +2,8 @@
 
 #include "thuvienchung.h"
 
-const float TIENQUANLYMACDINH = 300000;
-const float TIENGUIXEMACDINH = 50000;
+const float TIENQUANLYMACDINH = 50000;
+const float TIENGUIXEMACDINH = 30000;
 const int MAX_NGAYDONGTIEN = 30;
 const int MAX_TRANGTHAIHOADON = 20;
 

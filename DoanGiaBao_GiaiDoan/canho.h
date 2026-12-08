@@ -37,7 +37,6 @@ void XuatChiTietDanhSachCanHo(CanHoPtr danhsachcanho);
 
 void ThemCuDanVaoCanHo(CanHoPtr danhsachcanho, CanHoPtr canho, int soluong);
 bool ChuyenCuDan(CanHoPtr& danhsachcanho, char tencancu[], char tencanmoi[]);
-CanHoPtr TimTheoCCCDChuHo(CanHoPtr& danhsachcanho, char cccd[]);
 
 void LocTheoTang(CanHoPtr& danhsachcanho, int tang);
 void LocTheoTrangThai(CanHoPtr& danhsachcanho, char trangthai[]);
