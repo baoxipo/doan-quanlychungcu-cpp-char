@@ -1,4 +1,21 @@
-﻿  chuongtrinh.cpp
+﻿  canho.cpp
+  chuongtrinh.cpp
+  hoadon.cpp
+D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\hoadon.cpp(40,17): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\hoadon.cpp(43,20): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\hoadon.cpp(46,32): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\hoadon.cpp(49,45): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\hoadon.cpp(52,58): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\hoadon.cpp(55,71): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\hoadon.cpp(69,17): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\hoadon.cpp(72,20): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\hoadon.cpp(75,32): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\hoadon.cpp(78,44): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+  menu.cpp
+  thongke.cpp
+D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\thongke.cpp(48,28): warning C4244: '+=': conversion from 'float' to 'int', possible loss of data
+D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\thongke.cpp(50,28): warning C4244: '+=': conversion from 'float' to 'int', possible loss of data
+  Generating Code...
   DoanGiaBao_GiaiDoan.vcxproj -> D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\x64\Debug\DoanGiaBao_GiaiDoan.exe
   'pwsh.exe' is not recognized as an internal or external command,
   operable program or batch file.
