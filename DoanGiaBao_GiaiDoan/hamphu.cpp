@@ -55,7 +55,7 @@ bool ChuyenThanhSo(char chuoi[], int& so) {
 		ketqua = ketqua * 10 + (chuoi[i] - '0');
 	}
 	so = ketqua;
-	if (chuoi[0] == '-') {
+	if (batdau==1) {
 		so = -so;
 	}
 	return true;
