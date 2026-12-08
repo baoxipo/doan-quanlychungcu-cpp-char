@@ -21,7 +21,7 @@ HoaDonPtr KhoiTaoHoaDon(HoaDon& hoadonmoi) {
 	p->tienguixe = hoadonmoi.tienguixe;
 	p->tongtien = hoadonmoi.tongtien;
 	p->dadongtien = hoadonmoi.dadongtien;
-	GanChuoi(p->ngaydongtien, hoadonmoi.ngaydongtien, 30);
+	GanChuoi(p->ngaydongtien, hoadonmoi.ngaydongtien, MAX_NGAYDONGTIEN);
 	p->link = NULL;
 	return p;
 }
@@ -92,7 +92,7 @@ HoaDon TaoHoaDonNgauNhien(int thang, int nam) {
 	hoadon.tiennuoc = TinhTienNuoc(hoadon.somkhoinuoc);
 	hoadon.tongtien = hoadon.tienquanly + hoadon.tiendien + hoadon.tiennuoc + hoadon.tienguixe;
 	hoadon.dadongtien = false;
-	GanChuoi(hoadon.ngaydongtien, "", 1);
+	GanChuoi(hoadon.ngaydongtien, "", MAX_NGAYDONGTIEN);
 	hoadon.link = NULL;
 	return hoadon;
 }
@@ -144,11 +144,11 @@ HoaDonPtr TimHoaDon(HoaDonPtr& danhsachhoadon, int thang, int nam) {
 
 void LayTrangThaiHoaDon(HoaDonPtr hoadon, char trangthai[]) {
 	if (hoadon->dadongtien) {
-		GanChuoi(trangthai, "Da dong ", 40);
+		GanChuoi(trangthai, "Da dong ", MAX_TRANGTHAIHOADON);
 		NoiChuoi(trangthai, hoadon->ngaydongtien);
 	}
 	else {
-		GanChuoi(trangthai, "Chua dong", 40);
+		GanChuoi(trangthai, "Chua dong", MAX_TRANGTHAIHOADON);
 	}
 }
 

@@ -7,10 +7,6 @@ D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\saoluuvanapdul
 D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\saoluuvanapdulieu.cpp(197,26): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
 D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\saoluuvanapdulieu.cpp(198,25): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
 D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\saoluuvanapdulieu.cpp(107,7): warning C4101: 'chuoi': unreferenced local variable
-  thongke.cpp
-D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\thongke.cpp(48,28): warning C4244: '+=': conversion from 'float' to 'int', possible loss of data
-D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\DoanGiaBao_GiaiDoan\thongke.cpp(50,28): warning C4244: '+=': conversion from 'float' to 'int', possible loss of data
-  Generating Code...
   DoanGiaBao_GiaiDoan.vcxproj -> D:\BaoXiPo-Github\doan-quanlychungcu-cpp-char\x64\Debug\DoanGiaBao_GiaiDoan.exe
   'pwsh.exe' is not recognized as an internal or external command,
   operable program or batch file.

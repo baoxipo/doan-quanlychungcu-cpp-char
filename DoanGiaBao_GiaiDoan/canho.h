@@ -4,15 +4,15 @@
 #include "cudan.h"
 #include "hoadon.h"
 
-const int MAXTENCANHO = 10;
-const int MAXLOAICANHO = 10;
-const int MAXTRANGTHAI = 15;
+const int MAX_TENCANHO = 10;
+const int MAX_LOAICANHO = 10;
+const int MAX_TRANGTHAI = 15;
 
 struct CanHo {
-    char tencanho[MAXTENCANHO];
-    char loaicanho[MAXLOAICANHO];
+    char tencanho[MAX_TENCANHO];
+    char loaicanho[MAX_LOAICANHO];
     int tang;
-    char trangthai[MAXTRANGTHAI];
+    char trangthai[MAX_TRANGTHAI];
     CuDanPtr danhsachcudan;
     HoaDonPtr danhsachhoadon;
     CanHo* link;

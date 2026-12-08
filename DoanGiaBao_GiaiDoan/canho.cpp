@@ -12,10 +12,10 @@ void KhoiTaoDanhSachCanHo(CanHoPtr& danhsachcanho) {
 
 CanHoPtr KhoiTaoCanHo(CanHo& canhomoi) {
 	CanHoPtr p = new CanHo;
-	GanChuoi(p->tencanho, canhomoi.tencanho, MAXTENCANHO);
-	GanChuoi(p->loaicanho, canhomoi.loaicanho, MAXLOAICANHO);
+	GanChuoi(p->tencanho, canhomoi.tencanho, MAX_TENCANHO);
+	GanChuoi(p->loaicanho, canhomoi.loaicanho, MAX_LOAICANHO);
 	p->tang = canhomoi.tang;
-	GanChuoi(p->trangthai, canhomoi.trangthai, MAXTRANGTHAI);
+	GanChuoi(p->trangthai, canhomoi.trangthai, MAX_TRANGTHAI);
 	p->danhsachcudan = NULL;
 	p->danhsachhoadon = NULL;
 	p->link = NULL;
@@ -26,14 +26,14 @@ CanHo NhapCanHo() {
 	CanHo canhomoi;
 	char chuoi[100];
 	NhapChuoi("\t(?) Nhap ten can ho: ", chuoi, 3);
-	GanChuoi(canhomoi.tencanho, chuoi, MAXTENCANHO);
+	GanChuoi(canhomoi.tencanho, chuoi, MAX_TENCANHO);
 	if (canhomoi.tencanho[0] == '\0') {
 		return canhomoi;
 	}
 	NhapChuoi("\t(?) Nhap loai can ho: ", chuoi, 3);
-	GanChuoi(canhomoi.loaicanho, chuoi, MAXLOAICANHO);
+	GanChuoi(canhomoi.loaicanho, chuoi, MAX_LOAICANHO);
 	canhomoi.tang = NhapSo("\t(?) Nhap tang: ", 3);
-	GanChuoi(canhomoi.trangthai, "Trong", MAXTRANGTHAI);
+	GanChuoi(canhomoi.trangthai, "Trong", MAX_TRANGTHAI);
 	canhomoi.link = NULL;
 	return canhomoi;
 }
@@ -90,16 +90,16 @@ bool SuaCanHo(CanHoPtr& danhsachcanho, char tencanho[]) {
 	if (p == NULL) {
 		return false;
 	}
-	char tentam[MAXTENCANHO];
-	char loaitam[MAXLOAICANHO];
+	char tentam[MAX_TENCANHO];
+	char loaitam[MAX_LOAICANHO];
 	int tangtam = p->tang;
 	char chuoi[100];
-	GanChuoi(tentam, p->tencanho, MAXTENCANHO);
-	GanChuoi(loaitam, p->loaicanho, MAXLOAICANHO);
+	GanChuoi(tentam, p->tencanho, MAX_TENCANHO);
+	GanChuoi(loaitam, p->loaicanho, MAX_LOAICANHO);
 	cout << "\t(?) Nhap ten can ho moi (Enter de giu nguyen): ";
 	cin.getline(chuoi, 100);
 	if (chuoi[0] != '\0') {
-		GanChuoi(tentam, chuoi, MAXTENCANHO);
+		GanChuoi(tentam, chuoi, MAX_TENCANHO);
 		CanHoPtr canhotrung = TimTheoTenCanHo(danhsachcanho, tentam);
 		if (canhotrung != NULL && canhotrung != p) {
 			cout << "\t[!] Ten can ho da ton tai" << endl;
@@ -109,7 +109,7 @@ bool SuaCanHo(CanHoPtr& danhsachcanho, char tencanho[]) {
 	cout << "\t(?) Nhap loai can ho moi (Enter de giu nguyen): ";
 	cin.getline(chuoi, 100);
 	if (chuoi[0] != '\0') {
-		GanChuoi(loaitam, chuoi, MAXLOAICANHO);
+		GanChuoi(loaitam, chuoi, MAX_LOAICANHO);
 	}
 	cout << "\t(?) Nhap tang moi (Enter de giu nguyen): ";
 	cin.getline(chuoi, 100);
@@ -117,8 +117,8 @@ bool SuaCanHo(CanHoPtr& danhsachcanho, char tencanho[]) {
 		cout << "\t[!] Tang phai la so nguyen" << endl;
 		return false;
 	}
-	GanChuoi(p->tencanho, tentam, MAXTENCANHO);
-	GanChuoi(p->loaicanho, loaitam, MAXLOAICANHO);
+	GanChuoi(p->tencanho, tentam, MAX_TENCANHO);
+	GanChuoi(p->loaicanho, loaitam, MAX_LOAICANHO);
 	p->tang = tangtam;
 	return true;
 }
@@ -173,14 +173,14 @@ void XuatChiTietMotCanHo(CanHoPtr canho) {
 		return;
 	}
 	cout << "Chu ho" << endl;
-	cout << "\tTen: " << chuho->hoten << " | CCCD: " << chuho->cccd << " | SĐT" << chuho->sodienthoai << endl;
+	cout << "\tTen: " << chuho->hoten << " | CCCD: " << chuho->cccd << " | SDT" << chuho->sodienthoai << endl;
 	cout << "Thanh vien" << endl;
 	CuDanPtr p = canho->danhsachcudan;
 	bool cothanhvien = false;
 	while (p != NULL) {
 		if (p != chuho) {
 			cothanhvien = true;
-			cout << "\tTen: " << p->hoten << " | CCCD: " << p->cccd << " | SĐT" << p->sodienthoai << endl;
+			cout << "\tTen: " << p->hoten << " | CCCD: " << p->cccd << " | SDT" << p->sodienthoai << endl;
 		}
 		p = p->link;
 	}
@@ -213,7 +213,7 @@ void ThemCuDanVaoCanHo(CanHoPtr danhsachcanho, CanHoPtr canho, int soluong) {
 	}
 	NhapDanhSachCuDan(danhsachcanho, canho->danhsachcudan, soluong);
 	if (canho->danhsachcudan != NULL) {
-		GanChuoi(canho->trangthai, "Dang thue", MAXTRANGTHAI);
+		GanChuoi(canho->trangthai, "Dang thue", MAX_TRANGTHAI);
 	}
 }
 
@@ -279,8 +279,8 @@ bool ChuyenCuDan(CanHoPtr& danhsachcanho, char tencancu[], char tencanmoi[]) {
 		cuoids->link = cancu->danhsachcudan;
 	}
 	cancu->danhsachcudan = NULL;
-	GanChuoi(canmoi->trangthai, "Dang thue",10);
-	GanChuoi(cancu->trangthai, "Trong", 10);
+	GanChuoi(canmoi->trangthai, "Dang thue", MAX_TRANGTHAI);
+	GanChuoi(cancu->trangthai, "Trong", MAX_TRANGTHAI);
 	return true;
 }
 

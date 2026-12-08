@@ -4,6 +4,8 @@
 
 const float TIENQUANLYMACDINH = 300000;
 const float TIENGUIXEMACDINH = 50000;
+const int MAX_NGAYDONGTIEN = 30;
+const int MAX_TRANGTHAIHOADON = 20;
 
 struct HoaDon {
     int thang;
@@ -16,7 +18,7 @@ struct HoaDon {
     float tienguixe;
     float tongtien;
     bool dadongtien;
-    char ngaydongtien[30];
+    char ngaydongtien[MAX_NGAYDONGTIEN];
     HoaDon* link;
 };
 
