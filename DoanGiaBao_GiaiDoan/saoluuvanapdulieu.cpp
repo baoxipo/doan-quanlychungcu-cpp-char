@@ -131,10 +131,10 @@ bool NapDuLieu(CanHoPtr& danhsachcanho) {
 		filecanho >> tang;
 		filecanho.ignore();
 		filecanho.getline(trangthai, 100);
-		GanChuoi(canhomoi.tencanho, tencanho, MAXTENCANHO);
-		GanChuoi(canhomoi.loaicanho, loaicanho, MAXLOAICANHO);
+		GanChuoi(canhomoi.tencanho, tencanho, MAX_TENCANHO);
+		GanChuoi(canhomoi.loaicanho, loaicanho, MAX_LOAICANHO);
 		canhomoi.tang = tang;
-		GanChuoi(canhomoi.trangthai, trangthai, MAXTRANGTHAI);
+		GanChuoi(canhomoi.trangthai, trangthai, MAX_TRANGTHAI);
 		canhomoi.danhsachcudan = NULL;
 		canhomoi.danhsachhoadon = NULL;
 		canhomoi.link = NULL;
